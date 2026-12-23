@@ -1,21 +1,11 @@
-1. Commit and push your code changes
-git add .
-git commit -m "feat: describe your changes"
-git push
+# 1. Build a fresh APK
+.\gradlew.bat :app:assembleDebug
 
+# 2. Copy it to app-release.apk
+Copy-Item "app\build\outputs\apk\debug\app-debug.apk" -Destination "app-release.apk" -Force
 
-2. Rebuild the APK
-For Flutter (Hisab-kitab):
-`flutter build apk --release`
-For Native Kotlin (PulseTrack / News-Now):
-`.\gradlew.bat :app:assembleDebug && copy /Y "app\build\outputs\apk\debug\app-debug.apk" "app-release.apk"`
-
-
-3. Publish the new release tag (bump v1.0.0 → v1.0.1, v1.1.0, etc.)
-For Flutter:
-`gh release create v1.0.1 "build\app\outputs\flutter-apk\app-release.apk" --repo Rushi200410/Hisab-kitab --title "Hisab-kitab v1.0.1" --generate-notes`
-For Native Kotlin:
-`gh release create v1.0.1 "app-release.apk" --repo Rushi200410/PulseTrack --title "Pul`
+# 3. Overwrite the APK inside the existing v1.0.0 release
+gh release upload v1.0.0 "app-release.apk" --repo Rushi200410/PulseTrack --clobber
 
 
 Quick Shortcut for Small Fixes
