@@ -1,3 +1,30 @@
+1. Commit and push your code changes
+git add .
+git commit -m "feat: describe your changes"
+git push
+
+
+2. Rebuild the APK
+For Flutter (Hisab-kitab):
+`flutter build apk --release`
+For Native Kotlin (PulseTrack / News-Now):
+`.\gradlew.bat :app:assembleDebug && copy /Y "app\build\outputs\apk\debug\app-debug.apk" "app-release.apk"`
+
+
+3. Publish the new release tag (bump v1.0.0 → v1.0.1, v1.1.0, etc.)
+For Flutter:
+`gh release create v1.0.1 "build\app\outputs\flutter-apk\app-release.apk" --repo Rushi200410/Hisab-kitab --title "Hisab-kitab v1.0.1" --generate-notes`
+For Native Kotlin:
+`gh release create v1.0.1 "app-release.apk" --repo Rushi200410/PulseTrack --title "Pul`
+
+
+Quick Shortcut for Small Fixes
+If you don't want to change the tag number (v1.0.0) and just want to silently replace the existing APK inside v1.0.0, run:
+`gh release upload v1.0.0 "build\app\outputs\flutter-apk\app-release.apk" --repo Rushi200410/Hisab-kitab --clobber`
+
+
+
+
 # PulseTrack
 
 Digital wellbeing and activity analytics for Android 13+ (built for Pixel 11). See [PRIVACY.md](PRIVACY.md).
