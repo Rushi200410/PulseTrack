@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseTrack</string>
+    <string name="widget_report">Today\'s screen report</string>
+    <string name="widget_tasks">Daily to-do</string>
+    <string name="accessibility_description">PulseTrack reads screen element IDs in the apps you choose, to tell Reels, Shorts, chats and calls apart. It does not save message text and does not send screen content anywhere.</string>
+</resources>
